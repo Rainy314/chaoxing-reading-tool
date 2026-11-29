@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "超星阅读助手",
+  "version": "1.2.0",
+  "description": "在超星网页阅读器里自动滚动、换章和循环，可选后台运行并定时停止。",
+  "action": {
+    "default_title": "打开超星阅读助手"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chaoxing.com/*", "*://*.xuexi365.com/*"],
+      "js": ["reader.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
